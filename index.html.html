@@ -129,18 +129,22 @@
         <div class="form-group">
             <label>Kegiatan Hari Ini:</label>
             <div class="checkbox-group">
-                <label class="checkbox-item"><input type="checkbox" name="kegiatan" value="Shalat 5 Waktu"> Shalat Berjamaah 5 Waktu</label>
-                <label class="checkbox-item"><input type="checkbox" name="kegiatan" value="Tadarus"> Tadarus Al-Quran</label>
-                <label class="checkbox-item"><input type="checkbox" name="kegiatan" value="Ceramah"> Mengikuti Ceramah</label>
-                <label class="checkbox-item"><input type="checkbox" name="kegiatan" value="Muadzin"> Menjadi Muadzin</label>
-                <label class="checkbox-item"><input type="checkbox" name="kegiatan" value="Bantu Orang Tua"> Membantu Orang Tua</label>
-                <label class="checkbox-item"><input type="checkbox" name="kegiatan" value="Tarawih"> Shalat Tarawih</label>
-                <label class="checkbox-item"><input type="checkbox" name="kegiatan" value="Lomba"> Mengikuti Lomba</label>
-                <label class="checkbox-item"><input type="checkbox" name="kegiatan" value="menyiapkan sahur"> Menyiapkan sahur</label>
-                <label class="checkbox-item"><input type="checkbox" name="kegiatan" value="Menyiapkan buka puasa"> Menyiapkan buka puasa</label>
-                <label class="checkbox-item"><input type="checkbox" name="kegiatan" value="Menjadi remaja masjid"> Menjadi remaja masjid</label>
-                <label class="checkbox-item"><input type="checkbox" name="kegiatan" value="Ngaji kitab ke guru"> Ngaji kitab ke guru</label>
-            </div>
+    <label class="checkbox-item" style="color: #d32f2f; font-weight: bold;">
+        <input type="checkbox" id="isHaid" name="sedang_haid" value="Ya"> Sedang Berhalangan (Haid)
+    </label>
+    <hr style="border: 0.5px solid #eee; margin-bottom: 12px;">
+    
+    <label class="checkbox-item"><input type="checkbox" name="kegiatan" class="ibadah" value="Shalat 5 Waktu"> Shalat Berjamaah 5 Waktu</label>
+    <label class="checkbox-item"><input type="checkbox" name="kegiatan" class="ibadah" value="Tadarus"> Tadarus Al-Quran</label>
+    <label class="checkbox-item"><input type="checkbox" name="kegiatan" value="Ceramah"> Mengikuti Ceramah</label>
+    <label class="checkbox-item"><input type="checkbox" name="kegiatan" value="Bantu Orang Tua"> Membantu Orang Tua</label>
+    <label class="checkbox-item"><input type="checkbox" name="kegiatan" class="ibadah" value="Tarawih"> Shalat Tarawih</label>
+    <label class="checkbox-item"><input type="checkbox" name="kegiatan" value="Lomba"> Mengikuti Lomba</label>
+    <label class="checkbox-item"><input type="checkbox" name="kegiatan" value="menyiapkan sahur"> Menyiapkan sahur</label>
+    <label class="checkbox-item"><input type="checkbox" name="kegiatan" value="Menyiapkan buka puasa"> Menyiapkan buka puasa</label>
+    <label class="checkbox-item"><input type="checkbox" name="kegiatan" value="Menjadi remaja masjid"> Menjadi remaja masjid</label>
+    <label class="checkbox-item"><input type="checkbox" name="kegiatan" value="Ngaji kitab ke guru"> Ngaji kitab ke guru</label>
+</div>
         </div>
 
         <div class="form-group">
@@ -183,6 +187,26 @@
     </div>
 </div>
 <script>
+    // Ambil elemen tombol Haid dan semua yang ber-class 'ibadah'
+const haidCheckbox = document.getElementById('isHaid');
+const ibadahItems = document.querySelectorAll('.ibadah');
+
+haidCheckbox.addEventListener('change', function() {
+    ibadahItems.forEach(item => {
+        if (this.checked) {
+            // Jika Haid dicentang:
+            item.checked = false;      // Cabut centang otomatis
+            item.disabled = true;     // Kunci agar tidak bisa diklik
+            item.parentElement.style.opacity = "0.5"; // Buat transparan
+            item.parentElement.style.textDecoration = "line-through"; // Coret tulisannya
+        } else {
+            // Jika Haid tidak dicentang (Normal):
+            item.disabled = false;    // Buka kunci
+            item.parentElement.style.opacity = "1";
+            item.parentElement.style.textDecoration = "none";
+        }
+    });
+});
     const form = document.getElementById('ramadhanForm');
     const scriptURL = 'https://script.google.com/macros/s/AKfycbzZqVBhfti3fBNJv1Oo7IYoXuchiBhAQeEvPUCsYDblBpRceCPLimmbaDUXWnOPkiLVUA/exec';
 
@@ -234,6 +258,7 @@
 </body>
 
 </html>
+
 
 
 
